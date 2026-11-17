@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { CornerBrackets } from "@/components/ui/CornerBrackets";
+import { BisaGituLogo } from "@/components/brand/BisaGituLogo";
 import { CARA_KERJA_STEPS } from "@/data/landing-content";
 import {
   fadeUpItem,
@@ -19,41 +20,53 @@ export function CaraKerjaSection() {
     <section
       id="cara-kerja"
       aria-labelledby="cara-kerja-heading"
-      className="relative w-full bg-[#F6F4EC] bg-architectural-grid-light py-8 px-5 md:py-[72px] xl:px-[72px] overflow-hidden"
+      className="relative w-full scroll-mt-24 md:scroll-mt-28 bg-[#F6F4EC] bg-architectural-grid-light py-8 px-5 md:py-[72px] xl:px-[72px] overflow-hidden"
     >
       <CornerBrackets color="cobalt" />
 
       <div className="relative z-10 mx-auto max-w-[1296px] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        {/* Left Column: Founder Foto Card (383:5066 - 440px / ~5 cols) */}
-        <motion.div
+        {/* Left Column: Founder Studio Card */}
+        <m.div
           variants={scaleUpCard}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
           className="lg:col-span-5 relative"
         >
-          {/* Offset Lavender Backing Card */}
+          {/* Offset Lavender Solid Backing Card */}
           <div
-            className="hidden sm:block absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-[24px] bg-[#2E35F3]/12 pointer-events-none"
+            className="hidden sm:block absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-[24px] bg-[#EEF0FF] border-[1.3px] border-[#141418] pointer-events-none"
             aria-hidden="true"
           />
 
           <article className="relative rounded-[24px] bg-[#FFFFFF] border-[1.5px] border-[#141418] p-4 pb-5 flex flex-col gap-3.5">
-            {/* SLOT FOTO 02 (383:5067) */}
-            <div className="w-full min-h-[260px] sm:min-h-[360px] lg:min-h-[404px] rounded-[14px] bg-[#ECEAE2] border-[1.5px] border-dashed border-[#B8B3A4] px-5 py-6 flex flex-col items-center justify-center text-center gap-2">
-              <span className="inline-flex items-center rounded-full bg-[#FFFFFF] border border-[#D4D0C4] px-3 py-1 font-mono font-medium text-[10.5px] leading-[14px] text-[#141418]">
-                <span className="hidden sm:inline">
-                  SLOT FOTO 02 (Rasio 4:5)
+            {/* Authored Studio Identity Panel */}
+            <div className="w-full min-h-[260px] sm:min-h-[340px] lg:min-h-[380px] rounded-[14px] bg-[#141418] bg-architectural-grid-dark border border-[#2B2B34] p-6 flex flex-col justify-between gap-6">
+              <div className="flex items-center justify-between gap-2">
+                <BisaGituLogo variant="dark" size="sm" cutoutColor="#141418" />
+                <span className="inline-flex items-center rounded-full bg-[#1A1A20] border border-[#2B2B34] px-3 py-1 font-mono font-medium text-[10px] leading-[13px] text-[#C7EC56]">
+                  STUDIO BISAGITU
                 </span>
-                <span className="sm:hidden">SLOT FOTO 02 (4:5)</span>
-              </span>
-              <p className="font-display font-bold text-[13.5px] leading-[17px] text-[#141418]">
-                Area Kosong untuk Foto
-              </p>
-              <p className="max-w-[340px] font-sans font-normal text-[12px] leading-[17px] text-[#52525B]">
-                Masukkan foto potret Founder atau tim BisaGitu Studio di ruang
-                kerja dengan ekspresi ramah dan profesional.
-              </p>
+              </div>
+
+              <div className="flex flex-col gap-3">
+                <span className="font-mono font-medium text-[10.5px] leading-[14px] tracking-[0.04em] text-[#C7EC56] uppercase">
+                  PRINSIP PENGERJAAN
+                </span>
+                <p className="font-display font-bold text-[19px] sm:text-[22px] leading-[1.35] text-[#FFFFFF]">
+                  &ldquo;Teknologi yang baik langsung membantu kerja tim sejak
+                  hari pertama, bukan membuat rapat makin panjang.&rdquo;
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                <span className="inline-flex items-center rounded-[8px] bg-[#1A1A20] border border-[#2B2B34] px-3 py-1.5 font-sans font-semibold text-[11.5px] leading-[15px] text-[#E4E4E7]">
+                  Diskusi Langsung Tanpa Jargon
+                </span>
+                <span className="inline-flex items-center rounded-[8px] bg-[#1A1A20] border border-[#2E35F3] px-3 py-1.5 font-sans font-semibold text-[11.5px] leading-[15px] text-[#C7EC56]">
+                  Pendampingan Sampai Jalan
+                </span>
+              </div>
             </div>
 
             {/* Founder Meta (383:5072) */}
@@ -66,10 +79,10 @@ export function CaraKerjaSection() {
               </p>
             </div>
           </article>
-        </motion.div>
+        </m.div>
 
-        {/* Right Column: Cara Kerja Column (383:5075 - 808px / ~7 cols) */}
-        <motion.div
+        {/* Right Column: Cara Kerja Column (383:5075) */}
+        <m.div
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
@@ -77,7 +90,7 @@ export function CaraKerjaSection() {
           className="lg:col-span-7 flex flex-col gap-5 md:gap-[26px]"
         >
           {/* Header (383:5076) */}
-          <motion.div
+          <m.div
             variants={fadeUpItem}
             className="flex flex-col gap-2.5 max-w-[800px]"
           >
@@ -94,12 +107,12 @@ export function CaraKerjaSection() {
               Tidak ada paksaan memakai teknologi yang tidak Anda butuhkan.
               Semua dimulai dari diskusi santai dan transparan.
             </p>
-          </motion.div>
+          </m.div>
 
           {/* 3 Step Cards (383:5080, 383:5086, 383:5092) */}
           <ol className="flex flex-col gap-3.5 md:gap-4">
             {CARA_KERJA_STEPS.map((item) => (
-              <motion.li
+              <m.li
                 key={item.step}
                 variants={fadeUpItem}
                 whileHover={{ x: 4 }}
@@ -118,10 +131,10 @@ export function CaraKerjaSection() {
                     {item.description}
                   </p>
                 </div>
-              </motion.li>
+              </m.li>
             ))}
           </ol>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import {
   QUALITY_DEVICE_SPECS,
   QUALITY_GUARANTEES,
@@ -24,33 +24,28 @@ export function StandarKualitasSection() {
 
   return (
     <section
+      id="standar"
       aria-labelledby="standar-heading"
-      className="w-full bg-[#FFFFFF] pb-8 px-0 md:pb-[72px] md:px-6 xl:px-[72px]"
+      className="w-full scroll-mt-24 md:scroll-mt-28 bg-[#FFFFFF] pb-8 px-0 md:pb-[72px] md:px-6 xl:px-[72px]"
     >
       {/* Obsidian Quality Board (383:4979) */}
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 28 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
         className="relative mx-auto max-w-[1296px] md:rounded-[28px] bg-[#141418] bg-architectural-grid-dark border-y md:border-[1.5px] border-[#27272E] px-5 py-8 md:p-11 overflow-hidden"
       >
-        {/* Ornament - Geometric Glow Accents (383:5062) */}
-        <div className="pointer-events-none select-none" aria-hidden="true">
-          <div className="absolute -right-12 -top-12 w-[320px] h-[160px] rounded-full bg-[#2E35F3]/20 blur-3xl" />
-          <div className="absolute -left-12 -bottom-12 w-[260px] h-[130px] rounded-full bg-[#C7EC56]/10 blur-3xl" />
-        </div>
-
         <div className="relative z-10 flex flex-col gap-6 md:gap-8">
           {/* Header (383:4980) */}
-          <motion.div
+          <m.div
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.25 }}
             className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-10"
           >
-            <motion.div
+            <m.div
               variants={fadeUpItem}
               className="flex flex-col gap-2 max-w-[728px]"
             >
@@ -71,20 +66,20 @@ export function StandarKualitasSection() {
                   Teknologi Rapi dan Awet Dipakai
                 </span>
               </h2>
-            </motion.div>
+            </m.div>
 
-            <motion.p
+            <m.p
               variants={fadeUpItem}
               className="max-w-[420px] font-sans font-normal text-[13.5px] md:text-[14px] leading-[21px] text-[#A1A1AA]"
             >
-              Meski perusahaan kami masih baru, standar pengerjaan kami
-              mengikuti praktik terbaik industri agar sistem Anda aman dan mudah
-              dikembangkan.
-            </motion.p>
-          </motion.div>
+              Setiap sistem dibangun mengikuti standar praktik industri agar
+              aman, cepat beradaptasi dengan pertumbuhan tim, dan mudah dirawat
+              jangka panjang.
+            </m.p>
+          </m.div>
 
           {/* 3 Tactile Dark Cards (383:4985) */}
-          <motion.div
+          <m.div
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
@@ -92,21 +87,21 @@ export function StandarKualitasSection() {
             className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-5 items-start"
           >
             {/* Card 1: Card Kecepatan (383:4986) */}
-            <motion.article
+            <m.article
               variants={scaleUpCard}
               whileHover={{ y: -3 }}
               className="w-full rounded-[20px] bg-[#1A1A20] border border-[#2B2B34] p-6 flex flex-col gap-4"
             >
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono font-medium text-[10.5px] leading-[14px] tracking-[0.04em] text-[#A1A1AA]">
                   KENYAMANAN PAKAI
                 </span>
 
-                {/* Segmented Toggle (383:4989) */}
+                {/* Segmented Toggle */}
                 <div
                   role="group"
                   aria-label="Pilih simulasi perangkat"
-                  className="inline-flex items-center rounded-[8px] bg-[#121216] p-[3px] gap-0.5"
+                  className="inline-flex items-center rounded-[10px] bg-[#121216] border border-[#2B2B34] p-1 gap-1"
                 >
                   {(["hp", "laptop"] as const).map((mode) => {
                     const isActive = deviceView === mode;
@@ -116,16 +111,16 @@ export function StandarKualitasSection() {
                         type="button"
                         onClick={() => setDeviceView(mode)}
                         aria-pressed={isActive}
-                        className={`relative rounded-[6px] px-2.5 py-[3px] text-[10px] leading-[13px] transition-colors cursor-pointer ${
+                        className={`relative inline-flex items-center justify-center min-h-[44px] sm:min-h-[34px] rounded-[7px] px-3 py-1.5 font-sans text-[11px] leading-[14px] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C7EC56] ${
                           isActive
                             ? "font-bold text-[#FFFFFF]"
-                            : "font-medium text-[#8C8C98] hover:text-[#FFFFFF]"
+                            : "font-medium text-[#A1A1AA] hover:text-[#FFFFFF]"
                         }`}
                       >
                         {isActive && (
-                          <motion.span
+                          <m.span
                             layoutId="device-toggle-pill"
-                            className="absolute inset-0 rounded-[6px] bg-[#2E35F3]"
+                            className="absolute inset-0 rounded-[7px] bg-[#2E35F3]"
                             transition={{
                               type: "spring",
                               stiffness: 400,
@@ -149,7 +144,7 @@ export function StandarKualitasSection() {
               <div className="w-full h-[1px] bg-[#2B2B34]" aria-hidden="true" />
 
               <AnimatePresence mode="wait">
-                <motion.dl
+                <m.dl
                   key={deviceView}
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -165,17 +160,17 @@ export function StandarKualitasSection() {
                       <dt className="font-sans font-normal text-[12.5px] leading-[16px] text-[#A1A1AA]">
                         {spec.label}
                       </dt>
-                      <dd className="font-sans font-bold text-[12px] leading-[15px] text-[#FFFFFF]">
+                      <dd className="font-sans font-bold text-[12px] leading-[15px] text-[#FFFFFF] text-right">
                         {spec.value}
                       </dd>
                     </div>
                   ))}
-                </motion.dl>
+                </m.dl>
               </AnimatePresence>
-            </motion.article>
+            </m.article>
 
             {/* Card 2: Card Bertahap (383:5005) */}
-            <motion.article
+            <m.article
               variants={scaleUpCard}
               whileHover={{ y: -3 }}
               className="w-full rounded-[20px] bg-[#1A1A20] border border-[#2B2B34] p-6 flex flex-col gap-3.5"
@@ -212,10 +207,10 @@ export function StandarKualitasSection() {
                   </div>
                 ))}
               </div>
-            </motion.article>
+            </m.article>
 
             {/* Card 3: Card Jaminan (383:5020) */}
-            <motion.article
+            <m.article
               variants={scaleUpCard}
               whileHover={{ y: -3 }}
               className="w-full rounded-[20px] bg-[#1A1A20] border border-[#2B2B34] p-6 flex flex-col gap-3.5"
@@ -234,9 +229,9 @@ export function StandarKualitasSection() {
                       {item.num}
                     </span>
                     <div className="flex flex-col gap-0.5">
-                      <h4 className="font-display font-bold text-[13px] leading-[17px] text-[#FFFFFF]">
+                      <h3 className="font-display font-bold text-[13px] leading-[17px] text-[#FFFFFF]">
                         {item.title}
-                      </h4>
+                      </h3>
                       <p className="font-sans font-normal text-[11px] leading-[14px] text-[#A1A1AA]">
                         {item.desc}
                       </p>
@@ -244,10 +239,10 @@ export function StandarKualitasSection() {
                   </div>
                 ))}
               </div>
-            </motion.article>
-          </motion.div>
+            </m.article>
+          </m.div>
         </div>
-      </motion.div>
+      </m.div>
     </section>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { CornerBrackets } from "@/components/ui/CornerBrackets";
 import { PROBLEM_CARDS } from "@/data/landing-content";
 import {
@@ -19,7 +19,7 @@ export function MasalahSection() {
     <section
       id="masalah"
       aria-labelledby="masalah-heading"
-      className="relative w-full bg-[#FFFFFF] py-8 px-5 md:py-[72px] xl:px-[72px] overflow-hidden"
+      className="relative w-full scroll-mt-24 md:scroll-mt-28 bg-[#FFFFFF] py-8 px-5 md:py-[72px] xl:px-[72px] overflow-hidden"
     >
       <CornerBrackets color="obsidian" />
 
@@ -34,14 +34,14 @@ export function MasalahSection() {
 
       <div className="relative z-10 mx-auto max-w-[1296px] flex flex-col gap-6 md:gap-8">
         {/* Section Header (383:4754) */}
-        <motion.div
+        <m.div
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.25 }}
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-10"
         >
-          <motion.div
+          <m.div
             variants={fadeUpItem}
             className="flex flex-col gap-1.5 max-w-[755px]"
           >
@@ -55,19 +55,19 @@ export function MasalahSection() {
             >
               Kendala Apa yang Sedang Menghambat Usaha?
             </h2>
-          </motion.div>
+          </m.div>
 
-          <motion.p
+          <m.p
             variants={fadeUpItem}
             className="max-w-[410px] font-sans font-normal text-[13.5px] md:text-[14.5px] leading-[21px] text-[#52525B]"
           >
             Kami selalu memulai dari masalah nyata Anda, bukan sekadar menjual
             fitur yang tidak terpakai.
-          </motion.p>
-        </motion.div>
+          </m.p>
+        </m.div>
 
         {/* Problem Comparison Grid (383:4759) */}
-        <motion.div
+        <m.div
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
@@ -75,7 +75,7 @@ export function MasalahSection() {
           className="grid grid-cols-1 lg:grid-cols-3 gap-3.5 md:gap-6"
         >
           {PROBLEM_CARDS.map((card) => (
-            <motion.article
+            <m.article
               key={card.id}
               variants={scaleUpCard}
               whileHover={{ y: -4 }}
@@ -95,7 +95,7 @@ export function MasalahSection() {
 
               {/* Kendala Block (383:4765) */}
               <div className="flex flex-col gap-1">
-                <span className="font-mono font-medium text-[10px] leading-[13px] tracking-[0.04em] text-[#DC2626] uppercase">
+                <span className="font-mono font-medium text-[10px] leading-[13px] tracking-[0.04em] text-[#B91C1C] uppercase">
                   HAMBATAN YANG SERING TERJADI
                 </span>
                 <p className="font-sans font-normal text-[13px] leading-[19px] text-[#52525B]">
@@ -115,9 +115,9 @@ export function MasalahSection() {
                   {card.solutionText}
                 </p>
               </div>
-            </motion.article>
+            </m.article>
           ))}
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

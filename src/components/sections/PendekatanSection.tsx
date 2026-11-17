@@ -1,9 +1,13 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { CornerBrackets } from "@/components/ui/CornerBrackets";
-import { APPROACH_CARDS } from "@/data/landing-content";
+import {
+  APPROACH_CARDS,
+  BriefPresetDetail,
+  SELECT_BRIEF_PRESET_EVENT,
+} from "@/data/landing-content";
 import {
   fadeUpItem,
   scaleUpCard,
@@ -15,11 +19,19 @@ import {
  * Matches Figma Desktop Node 383:4894 & Mobile Node 383:5358
  */
 export function PendekatanSection() {
+  const handleSelectStage = (detail: BriefPresetDetail) => {
+    window.dispatchEvent(
+      new CustomEvent<BriefPresetDetail>(SELECT_BRIEF_PRESET_EVENT, {
+        detail,
+      })
+    );
+  };
+
   return (
     <section
       id="pendekatan"
       aria-labelledby="pendekatan-heading"
-      className="relative w-full bg-[#FFFFFF] py-8 px-5 md:py-[72px] xl:px-[72px] overflow-hidden"
+      className="relative w-full scroll-mt-24 md:scroll-mt-28 bg-[#FFFFFF] py-8 px-5 md:py-[72px] xl:px-[72px] overflow-hidden"
     >
       <CornerBrackets color="cobalt" />
 
@@ -34,14 +46,14 @@ export function PendekatanSection() {
 
       <div className="relative z-10 mx-auto max-w-[1296px] flex flex-col items-center gap-6 md:gap-8">
         {/* Section Header (383:4895) */}
-        <motion.div
+        <m.div
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.25 }}
           className="flex flex-col items-start md:items-center text-left md:text-center gap-2 max-w-[853px]"
         >
-          <motion.span
+          <m.span
             variants={fadeUpItem}
             className="font-mono font-medium text-[10.5px] md:text-[11.5px] leading-[15px] tracking-[0.05em] text-[#2E35F3] uppercase"
           >
@@ -49,8 +61,8 @@ export function PendekatanSection() {
               PENDEKATAN SESUAI SKALA MASALAH
             </span>
             <span className="sm:hidden">PENDEKATAN SKALA</span>
-          </motion.span>
-          <motion.h2
+          </m.span>
+          <m.h2
             variants={fadeUpItem}
             id="pendekatan-heading"
             className="font-display font-bold text-[24px] leading-[1.2] sm:text-[30px] lg:text-[34px] lg:leading-[42px] tracking-[-0.015em] text-[#141418]"
@@ -59,18 +71,18 @@ export function PendekatanSection() {
               Solusi Menyesuaikan Tahap Pertumbuhan Usaha Anda
             </span>
             <span className="sm:hidden">Sesuai Tahap Usaha Anda</span>
-          </motion.h2>
-          <motion.p
+          </m.h2>
+          <m.p
             variants={fadeUpItem}
             className="max-w-[740px] font-sans font-normal text-[13.5px] md:text-[15px] leading-[22px] text-[#52525B]"
           >
             Kami tidak menyamaratakan solusi. Tiap masalah ditangani dengan
             pendekatan yang paling masuk akal dari sisi hasil dan biaya.
-          </motion.p>
-        </motion.div>
+          </m.p>
+        </m.div>
 
         {/* 3 Approach Cards (383:4899) */}
-        <motion.div
+        <m.div
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
@@ -78,7 +90,7 @@ export function PendekatanSection() {
           className="w-full grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6 items-stretch"
         >
           {APPROACH_CARDS.map((card) => (
-            <motion.article
+            <m.article
               key={card.id}
               variants={scaleUpCard}
               whileHover={{ y: -5 }}
@@ -96,7 +108,7 @@ export function PendekatanSection() {
                     {card.badge}
                   </span>
                   <span
-                    className={`font-sans font-bold text-[11.5px] leading-[14px] ${card.audienceColor} truncate`}
+                    className={`font-sans font-bold text-[11.5px] leading-[15px] ${card.audienceColor}`}
                   >
                     {card.audience}
                   </span>
@@ -146,17 +158,23 @@ export function PendekatanSection() {
               </div>
 
               {/* Card CTA Button (383:4920) */}
-              <motion.a
+              <m.a
                 whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.98 }}
                 href="#kontak"
-                className={`w-full inline-flex items-center justify-center rounded-full ${card.ctaBg} ${card.ctaText} border-[1.3px] border-[#141418] font-sans font-bold text-[13.5px] leading-[17px] px-5 py-3 transition-colors`}
+                onClick={() =>
+                  handleSelectStage({
+                    focus: card.focusPreset,
+                    stageLabel: `${card.badge}: ${card.title}`,
+                  })
+                }
+                className={`w-full inline-flex items-center justify-center min-h-[44px] rounded-full ${card.ctaBg} ${card.ctaText} border-[1.3px] border-[#141418] font-sans font-bold text-[13.5px] leading-[17px] px-5 py-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E35F3]`}
               >
                 {card.ctaLabel}
-              </motion.a>
-            </motion.article>
+              </m.a>
+            </m.article>
           ))}
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

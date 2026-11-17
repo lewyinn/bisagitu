@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { SERVICE_CARDS } from "@/data/landing-content";
 import {
   fadeUpItem,
@@ -21,7 +21,7 @@ export function LayananSection() {
     <section
       id="layanan"
       aria-labelledby="layanan-heading"
-      className="relative w-full bg-[#F6F4EC] bg-architectural-grid-light py-8 px-5 md:py-[72px] xl:px-[72px] overflow-hidden"
+      className="relative w-full scroll-mt-24 md:scroll-mt-28 bg-[#F6F4EC] bg-architectural-grid-light py-8 px-5 md:py-[72px] xl:px-[72px] overflow-hidden"
     >
       {/* Ornament - Geometric Accent (383:4891) */}
       <div
@@ -34,14 +34,14 @@ export function LayananSection() {
 
       <div className="relative z-10 mx-auto max-w-[1296px] flex flex-col gap-6 md:gap-8">
         {/* Layanan Header (383:4809) */}
-        <motion.div
+        <m.div
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.25 }}
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-10"
         >
-          <motion.div
+          <m.div
             variants={fadeUpItem}
             className="flex flex-col gap-1.5 max-w-[777px]"
           >
@@ -54,19 +54,19 @@ export function LayananSection() {
             >
               Bagaimana Kami Menyelesaikan Masalah Anda
             </h2>
-          </motion.div>
+          </m.div>
 
-          <motion.p
+          <m.p
             variants={fadeUpItem}
             className="max-w-[430px] font-sans font-normal text-[13.5px] md:text-[14.5px] leading-[21px] text-[#64646D]"
           >
             Jenis teknologi menyesuaikan kebutuhan di lapangan. Nama sistem di
             bawah hanyalah beberapa contoh yang paling sering kami rancang.
-          </motion.p>
-        </motion.div>
+          </m.p>
+        </m.div>
 
         {/* Layanan Bento Row 1 (740px + 536px on 1296px stage) */}
-        <motion.div
+        <m.div
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
@@ -74,7 +74,7 @@ export function LayananSection() {
           className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-stretch"
         >
           {row1Cards.map((card, idx) => (
-            <motion.article
+            <m.article
               key={card.id}
               variants={scaleUpCard}
               whileHover={{ y: -4 }}
@@ -156,12 +156,12 @@ export function LayananSection() {
                   {card.examples}
                 </p>
               </div>
-            </motion.article>
+            </m.article>
           ))}
-        </motion.div>
+        </m.div>
 
         {/* Layanan Bento Row 2 (638px + 638px on 1296px stage) */}
-        <motion.div
+        <m.div
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
@@ -169,7 +169,7 @@ export function LayananSection() {
           className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-5 items-stretch"
         >
           {row2Cards.map((card) => (
-            <motion.article
+            <m.article
               key={card.id}
               variants={scaleUpCard}
               whileHover={{ y: -4 }}
@@ -208,9 +208,9 @@ export function LayananSection() {
               >
                 {card.examples}
               </p>
-            </motion.article>
+            </m.article>
           ))}
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

@@ -59,6 +59,7 @@ export interface ApproachCardItem {
   ctaLabel: string;
   ctaBg: string;
   ctaText: string;
+  focusPreset: ProblemFocusOption;
 }
 
 export interface QualityGuaranteeItem {
@@ -93,11 +94,59 @@ export interface FaqItem {
   defaultOpen?: boolean;
 }
 
-export const WHATSAPP_NUMBER =
-  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "6281234567890";
+export const PROBLEM_FOCUS_OPTIONS = [
+  "Otomasi Kerja",
+  "Kepercayaan Digital",
+  "Aplikasi Tim",
+  "Integrasi Khusus",
+  "Belum Tahu",
+] as const;
+
+export type ProblemFocusOption = (typeof PROBLEM_FOCUS_OPTIONS)[number];
+
+export interface BriefPresetDetail {
+  focus: ProblemFocusOption;
+  stageLabel: string;
+}
+
+export const SELECT_BRIEF_PRESET_EVENT = "bisagitu:select-brief-preset";
+
+export const OFFICIAL_EMAIL = "hello@bisagitu.id";
+
+const RAW_WHATSAPP_NUMBER = (
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? ""
+).replace(/[^0-9]/g, "");
+
+export const HAS_WHATSAPP_CONFIG = RAW_WHATSAPP_NUMBER.length >= 10;
+
+export type ContactChannel = "whatsapp" | "email";
+
+export interface ContactTarget {
+  url: string;
+  channel: ContactChannel;
+  channelLabel: string;
+}
+
+export function buildContactTarget(
+  message: string,
+  subject = "Konsultasi Solusi Teknologi - BisaGitu Studio"
+): ContactTarget {
+  if (HAS_WHATSAPP_CONFIG) {
+    return {
+      url: `https://wa.me/${RAW_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
+      channel: "whatsapp",
+      channelLabel: "WhatsApp",
+    };
+  }
+  return {
+    url: `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`,
+    channel: "email",
+    channelLabel: "Email Resmi",
+  };
+}
 
 export function buildWhatsAppUrl(message: string): string {
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  return buildContactTarget(message).url;
 }
 
 export const NAV_ITEMS: NavItem[] = [
@@ -163,7 +212,7 @@ export const SERVICE_CARDS: ServiceCardItem[] = [
       afterDesc: "Sekali input, seluruh laporan langsung ikut rapi.",
     },
     examples:
-      "Contoh solusi yang bisa dibangun: Sistem ERP, Kasir dan Gudang, CRM Pelanggan, hingga Laporan Otomatis.",
+      "Contoh solusi yang bisa dibangun: Sistem Stok & Keuangan Terpadu, Kasir dan Gudang, Pencatatan Pelanggan, hingga Laporan Otomatis.",
   },
   {
     id: "layanan-02",
@@ -248,6 +297,7 @@ export const APPROACH_CARDS: ApproachCardItem[] = [
     ctaLabel: "Diskusikan Masalah Awal",
     ctaBg: "bg-[#FFFFFF] hover:bg-[#F6F4EC]",
     ctaText: "text-[#141418]",
+    focusPreset: "Otomasi Kerja",
   },
   {
     id: "tahap-bertumbuh",
@@ -275,6 +325,7 @@ export const APPROACH_CARDS: ApproachCardItem[] = [
     ctaLabel: "Rancang Sistem Terhubung",
     ctaBg: "bg-[#C7EC56] hover:bg-[#d3f46f]",
     ctaText: "text-[#141418]",
+    focusPreset: "Integrasi Khusus",
   },
   {
     id: "skala-khusus",
@@ -302,19 +353,20 @@ export const APPROACH_CARDS: ApproachCardItem[] = [
     ctaLabel: "Jadwalkan Diskusi Strategis",
     ctaBg: "bg-[#FFFFFF] hover:bg-[#F6F4EC]",
     ctaText: "text-[#141418]",
+    focusPreset: "Integrasi Khusus",
   },
 ];
 
 export const QUALITY_DEVICE_SPECS = {
   hp: [
-    { label: "Akses dari HP", value: "Nyaman dan Responsif" },
-    { label: "Cadangan Data", value: "Otomatis Setiap Hari" },
-    { label: "Keamanan Akun", value: "Terkunci Per Jabatan" },
+    { label: "Navigasi Lapangan", value: "Nyaman Satu Tangan" },
+    { label: "Input Data Cepat", value: "Foto & Scan Seketika" },
+    { label: "Koneksi Hemat Kuota", value: "Ringan di Sinyal 4G" },
   ],
   laptop: [
-    { label: "Tampilan Layar Lebar", value: "Tabel & Laporan Lengkap" },
-    { label: "Cadangan Data", value: "Otomatis Setiap Hari" },
-    { label: "Keamanan Akun", value: "Terkunci Per Jabatan" },
+    { label: "Tampilan Layar Lebar", value: "Tabel Multi-Kolom Rapi" },
+    { label: "Rekap & Ekspor Data", value: "Unduh Excel & PDF 1 Klik" },
+    { label: "Kontrol Akses Tim", value: "Terkunci Per Jabatan" },
   ],
 };
 
@@ -375,7 +427,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "faq-1",
     question: "Berapa lama proses pembuatan sebuah solusi digital?",
     answer:
-      "Tergantung kompleksitas masalahnya. Untuk website profil rata-rata 1 sampai 2 minggu, sedangkan sistem khusus seperti ERP, CRM, atau aplikasi HP berkisar 3 sampai 8 minggu.",
+      "Tergantung kompleksitas masalahnya. Untuk website profil rata-rata 1 sampai 2 minggu, sedangkan sistem operasional khusus (stok, kasir, pelanggan) atau aplikasi HP berkisar 3 sampai 8 minggu.",
     category: "Waktu Pengerjaan",
     defaultOpen: true,
   },
@@ -397,7 +449,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "faq-4",
     question: "Bisakah teknologinya ikut cara kerja kantor kami sekarang?",
     answer:
-      "Sangat bisa. Kami merancang sistem yang menyesuaikan kebiasaan dan SOP tim Anda di lapangan—bukan memaksa tim Anda mengubah seluruh cara kerja demi mengikuti aplikasi kaku.",
+      "Sangat bisa. Kami merancang sistem yang menyesuaikan kebiasaan dan SOP tim Anda di lapangan, bukan memaksa tim Anda mengubah seluruh cara kerja demi mengikuti aplikasi kaku.",
     category: "Waktu Pengerjaan",
   },
   {
@@ -415,11 +467,3 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: "Garansi",
   },
 ];
-
-export const PROBLEM_FOCUS_OPTIONS = [
-  "Otomasi Kerja",
-  "Kepercayaan Digital",
-  "Aplikasi Tim",
-  "Integrasi Khusus",
-  "Belum Tahu",
-] as const;

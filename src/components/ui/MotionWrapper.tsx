@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { MotionConfig, Variants } from "framer-motion";
+import { LazyMotion, MotionConfig, Variants, domMax } from "framer-motion";
 
 export const EASE_OUT_EXPO: [number, number, number, number] = [
   0.22, 1, 0.36, 1,
@@ -44,5 +44,9 @@ export const scaleUpCard: Variants = {
 };
 
 export function MotionProvider({ children }: { children: React.ReactNode }) {
-  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+  return (
+    <LazyMotion features={domMax} strict>
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+    </LazyMotion>
+  );
 }

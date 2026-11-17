@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { BisaGituLogo } from "@/components/brand/BisaGituLogo";
 import { NAV_ITEMS } from "@/data/landing-content";
 import { EASE_OUT_EXPO } from "@/components/ui/MotionWrapper";
@@ -16,10 +16,85 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeHref, setActiveHref] = useState("#beranda");
 
+  const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const sectionIds = [...NAV_ITEMS.map((item) => item.href.slice(1)), "kontak"];
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleEntries = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (a, b) =>
+              Math.abs(a.boundingClientRect.top) -
+              Math.abs(b.boundingClientRect.top)
+          );
+
+        if (visibleEntries.length > 0) {
+          const topId = visibleEntries[0].target.id;
+          const matchingNav = NAV_ITEMS.find(
+            (item) => item.href === `#${topId}`
+          );
+          if (matchingNav) {
+            setActiveHref(matchingNav.href);
+          } else if (topId === "kontak") {
+            setActiveHref("");
+          }
+        }
+      },
+      {
+        rootMargin: "-20% 0px -55% 0px",
+        threshold: [0.1, 0.25],
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (
+        headerRef.current &&
+        event.target instanceof Node &&
+        !headerRef.current.contains(event.target)
+      ) {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
+    };
+  }, [mobileMenuOpen]);
+
   return (
-    <header className="fixed top-0 inset-x-0 z-50 w-full pointer-events-none pt-3.5 px-4 md:pt-6 xl:px-[72px]">
+    <header
+      ref={headerRef}
+      className="fixed top-0 inset-x-0 z-50 w-full pointer-events-none pt-3.5 px-4 md:pt-6 xl:px-[72px]"
+    >
       <div className="mx-auto max-w-[1296px]">
-        <motion.nav
+        <m.nav
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
@@ -45,7 +120,7 @@ export function Navbar() {
                   <a
                     href={item.href}
                     onClick={() => setActiveHref(item.href)}
-                    className={`relative py-1 text-[14px] leading-[18px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2E35F3] rounded-sm ${
+                    className={`relative py-2 text-[14px] leading-[18px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2E35F3] rounded-sm ${
                       isActive
                         ? "font-bold text-[#141418]"
                         : "font-medium text-[#52525B] hover:text-[#141418]"
@@ -53,9 +128,9 @@ export function Navbar() {
                   >
                     {item.label}
                     {isActive && (
-                      <motion.span
+                      <m.span
                         layoutId="navbar-active-dot"
-                        className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#2E35F3]"
+                        className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#2E35F3]"
                         transition={{ type: "spring", stiffness: 380, damping: 30 }}
                       />
                     )}
@@ -68,25 +143,27 @@ export function Navbar() {
           {/* Right CTA + Mobile Menu Trigger */}
           <div className="flex items-center gap-2">
             {/* Desktop CTA (383:4679) */}
-            <motion.a
+            <m.a
               whileHover={{ scale: 1.02, y: -1 }}
               whileTap={{ scale: 0.98 }}
               href="#kontak"
-              className="hidden sm:inline-flex items-center justify-center rounded-full bg-[#141418] hover:bg-[#2E35F3] text-[#FFFFFF] font-bold text-[13.5px] leading-[17px] px-[22px] py-[11px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E35F3]"
+              className="hidden sm:inline-flex items-center justify-center rounded-full bg-[#141418] hover:bg-[#2E35F3] text-[#FFFFFF] font-bold text-[13.5px] leading-[17px] px-[22px] py-[11px] min-h-[44px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E35F3]"
             >
               Konsultasi Gratis
-            </motion.a>
+            </m.a>
 
-            {/* Mobile CTA Pill matching Figma Mobile Nav */}
+            {/* Mobile CTA Pill */}
             <a
               href="#kontak"
-              className="inline-flex sm:hidden items-center justify-center rounded-full bg-[#141418] text-[#FFFFFF] font-bold text-[12px] leading-none px-4 py-2.5 transition-colors"
+              onClick={() => setMobileMenuOpen(false)}
+              className="inline-flex sm:hidden items-center justify-center rounded-full bg-[#141418] hover:bg-[#2E35F3] text-[#FFFFFF] font-bold text-[12px] leading-none px-4 min-h-[44px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E35F3]"
             >
               Konsultasi
             </a>
 
             {/* Mobile Menu Button */}
             <button
+              ref={menuButtonRef}
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
@@ -94,7 +171,7 @@ export function Navbar() {
               aria-label={
                 mobileMenuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"
               }
-              className="inline-flex lg:hidden items-center justify-center w-9 h-9 rounded-full bg-[#F6F4EC] border border-[#E2DFD5] text-[#141418] hover:bg-[#ECEAE2] transition-colors"
+              className="inline-flex lg:hidden items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-[#F6F4EC] border border-[#E2DFD5] text-[#141418] hover:bg-[#ECEAE2] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E35F3]"
             >
               {mobileMenuOpen ? (
                 <X className="w-4 h-4" />
@@ -103,18 +180,18 @@ export function Navbar() {
               )}
             </button>
           </div>
-        </motion.nav>
+        </m.nav>
 
-        {/* Mobile Dropdown Menu with AnimatePresence */}
+        {/* Mobile Dropdown Menu */}
         <AnimatePresence>
           {mobileMenuOpen && (
-            <motion.div
+            <m.div
               id="mobile-nav-drawer"
               initial={{ opacity: 0, y: -12, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.98 }}
               transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
-              className="pointer-events-auto lg:hidden mt-2 rounded-[20px] bg-[#FFFFFF] border-[1.5px] border-[#141418] p-4 shadow-lg"
+              className="pointer-events-auto lg:hidden mt-2 rounded-[20px] bg-[#FFFFFF] border-[1.5px] border-[#141418] p-3"
             >
               <ul className="flex flex-col gap-1">
                 {NAV_ITEMS.map((item) => {
@@ -127,7 +204,7 @@ export function Navbar() {
                           setActiveHref(item.href);
                           setMobileMenuOpen(false);
                         }}
-                        className={`block rounded-xl px-3.5 py-2.5 text-[14px] transition-colors ${
+                        className={`flex items-center min-h-[44px] rounded-xl px-4 py-2.5 text-[14px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E35F3] ${
                           isActive
                             ? "bg-[#EEF0FF] font-bold text-[#2E35F3]"
                             : "font-medium text-[#141418] hover:bg-[#F6F4EC]"
@@ -139,7 +216,7 @@ export function Navbar() {
                   );
                 })}
               </ul>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
       </div>

@@ -24,22 +24,22 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "BisaGitu Studio — Partner Solusi Teknologi Modern untuk Usaha & Instansi",
+  title: "BisaGitu Studio | Partner Solusi Teknologi Modern untuk Usaha & Instansi",
   description:
     "Apapun hambatan operasional atau kebutuhan digital Anda, kami bantu merancang solusi teknologi modern yang praktis, rapi, dan langsung mudah dipakai tim.",
   keywords: [
     "BisaGitu",
     "BisaGitu Studio",
     "Solusi Teknologi UMKM",
-    "Sistem ERP",
+    "Sistem Operasional",
     "Pembuatan Website",
     "Aplikasi Mobile",
     "Otomasi Kerja",
     "Bogor",
   ],
-  authors: [{ name: "Moch. Ridho Kurniawan — BisaGitu Studio" }],
+  authors: [{ name: "Moch. Ridho Kurniawan - BisaGitu Studio" }],
   openGraph: {
-    title: "BisaGitu Studio — Partner Solusi Teknologi Modern",
+    title: "BisaGitu Studio | Partner Solusi Teknologi Modern",
     description:
       "Ada Masalah di Usaha Anda? Kami Bereskan dengan Teknologi Tepat. Melayani UMKM, Perusahaan Korporat, hingga Instansi.",
     type: "website",
