@@ -3,11 +3,7 @@
 Aplikasi website resmi **BisaGitu Studio** menggunakan **Next.js 15 (App Router)**, **React 19**, **TypeScript**, dan **Tailwind CSS v4**.
 
 ## Dokumentasi & Aturan Proyek
-- **[../AGENTS.md](../AGENTS.md)** — Aturan proyek: brand, palet warna *Vibrant Solutif*, tone of voice, skill, dan rencana motion.
-- **[AGENTS.md](./AGENTS.md)** — Aturan khusus frontend Next.js: struktur, konvensi, dan validasi.
-- **[../docs/DESIGN_SYSTEM.md](../docs/DESIGN_SYSTEM.md)** — Spesifikasi token warna, geometri SVG *Logo Opsi 1A: B-Node Modular*, dan tipografi.
-- **[../docs/CONTENT_SPEC.md](../docs/CONTENT_SPEC.md)** — Dokumentasi konten per section (`Desktop 1440px` & `Mobile 390px`).
-- **[../docs/SKILLS.md](../docs/SKILLS.md)** — Daftar skill agent, sumber, dan cara update.
+- **[AGENTS.md](./AGENTS.md)** — Aturan proyek: brand, palet warna *Vibrant Solutif*, tipografi, aturan konten, konvensi kode, skill agent, dan validasi.
 
 ## Menjalankan Proyek
 
@@ -24,5 +20,7 @@ npm run build
 Buat file `.env.local` di dalam folder `frontend/` untuk mengatur nomor WhatsApp tujuan:
 
 ```env
-NEXT_PUBLIC_WHATSAPP_NUMBER=6281234567890
+NEXT_PUBLIC_WHATSAPP_NUMBER=
 ```
+
+Isi dengan nomor WhatsApp produksi berformat internasional tanpa `+` (contoh pola: `62xxxxxxxxxx`). Jika dibiarkan kosong, tombol kontak otomatis beralih ke `mailto:hello@bisagitu.id`.

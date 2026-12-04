@@ -1,141 +1,89 @@
-"use client";
-
 import React from "react";
-import { m } from "framer-motion";
-import { CornerBrackets } from "@/components/ui/CornerBrackets";
-import { BisaGituLogo } from "@/components/brand/BisaGituLogo";
-import { CARA_KERJA_STEPS } from "@/data/landing-content";
-import {
-  fadeUpItem,
-  scaleUpCard,
-  staggerContainer,
-} from "@/components/ui/MotionWrapper";
+import Image from "next/image";
+import { CARA_KERJA_STEPS, PROMISES } from "@/data/landing-content";
 
-/**
- * Section - Tentang dan Cara Kerja
- * Matches Figma Desktop Node 383:5065
- */
 export function CaraKerjaSection() {
   return (
-    <section
-      id="cara-kerja"
-      aria-labelledby="cara-kerja-heading"
-      className="relative w-full scroll-mt-24 md:scroll-mt-28 bg-[#F6F4EC] bg-architectural-grid-light py-8 px-5 md:py-[72px] xl:px-[72px] overflow-hidden"
-    >
-      <CornerBrackets color="cobalt" />
-
-      <div className="relative z-10 mx-auto max-w-[1296px] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        {/* Left Column: Founder Studio Card */}
-        <m.div
-          variants={scaleUpCard}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          className="lg:col-span-5 relative"
-        >
-          {/* Offset Lavender Solid Backing Card */}
-          <div
-            className="hidden sm:block absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-[24px] bg-[#EEF0FF] border-[1.3px] border-[#141418] pointer-events-none"
-            aria-hidden="true"
-          />
-
-          <article className="relative rounded-[24px] bg-[#FFFFFF] border-[1.5px] border-[#141418] p-4 pb-5 flex flex-col gap-3.5">
-            {/* Authored Studio Identity Panel */}
-            <div className="w-full min-h-[260px] sm:min-h-[340px] lg:min-h-[380px] rounded-[14px] bg-[#141418] bg-architectural-grid-dark border border-[#2B2B34] p-6 flex flex-col justify-between gap-6">
-              <div className="flex items-center justify-between gap-2">
-                <BisaGituLogo variant="dark" size="sm" cutoutColor="#141418" />
-                <span className="inline-flex items-center rounded-full bg-[#1A1A20] border border-[#2B2B34] px-3 py-1 font-mono font-medium text-[10px] leading-[13px] text-[#C7EC56]">
-                  STUDIO BISAGITU
-                </span>
-              </div>
-
-              <div className="flex flex-col gap-3">
-                <span className="font-mono font-medium text-[10.5px] leading-[14px] tracking-[0.04em] text-[#C7EC56] uppercase">
-                  PRINSIP PENGERJAAN
-                </span>
-                <p className="font-display font-bold text-[19px] sm:text-[22px] leading-[1.35] text-[#FFFFFF]">
-                  &ldquo;Teknologi yang baik langsung membantu kerja tim sejak
-                  hari pertama, bukan membuat rapat makin panjang.&rdquo;
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-2">
-                <span className="inline-flex items-center rounded-[8px] bg-[#1A1A20] border border-[#2B2B34] px-3 py-1.5 font-sans font-semibold text-[11.5px] leading-[15px] text-[#E4E4E7]">
-                  Diskusi Langsung Tanpa Jargon
-                </span>
-                <span className="inline-flex items-center rounded-[8px] bg-[#1A1A20] border border-[#2E35F3] px-3 py-1.5 font-sans font-semibold text-[11.5px] leading-[15px] text-[#C7EC56]">
-                  Pendampingan Sampai Jalan
-                </span>
-              </div>
-            </div>
-
-            {/* Founder Meta (383:5072) */}
-            <div className="flex flex-col gap-0.5 px-1">
-              <h3 className="font-display font-bold text-[17px] md:text-[18px] leading-[23px] text-[#141418]">
-                Moch. Ridho Kurniawan
-              </h3>
-              <p className="font-sans font-medium text-[12.5px] leading-[16px] text-[#64646D]">
-                Founder BisaGitu Studio - Bogor, Indonesia
-              </p>
-            </div>
-          </article>
-        </m.div>
-
-        {/* Right Column: Cara Kerja Column (383:5075) */}
-        <m.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          className="lg:col-span-7 flex flex-col gap-5 md:gap-[26px]"
-        >
-          {/* Header (383:5076) */}
-          <m.div
-            variants={fadeUpItem}
-            className="flex flex-col gap-2.5 max-w-[800px]"
-          >
-            <span className="font-mono font-medium text-[10.5px] md:text-[11.5px] leading-[15px] tracking-[0.05em] text-[#2E35F3] uppercase">
-              CARA KERJA SEDERHANA
-            </span>
-            <h2
-              id="cara-kerja-heading"
-              className="font-display font-bold text-[24px] leading-[1.22] sm:text-[28px] lg:text-[32px] lg:leading-[40px] tracking-[-0.015em] text-[#141418]"
-            >
-              Kami Dengarkan Masalah Anda Dulu, Baru Susun Solusinya.
-            </h2>
-            <p className="max-w-[760px] font-sans font-normal text-[14px] md:text-[15px] leading-[23px] text-[#52525B]">
-              Tidak ada paksaan memakai teknologi yang tidak Anda butuhkan.
-              Semua dimulai dari diskusi santai dan transparan.
-            </p>
-          </m.div>
-
-          {/* 3 Step Cards (383:5080, 383:5086, 383:5092) */}
-          <ol className="flex flex-col gap-3.5 md:gap-4">
-            {CARA_KERJA_STEPS.map((item) => (
-              <m.li
-                key={item.step}
-                variants={fadeUpItem}
-                whileHover={{ x: 4 }}
-                transition={{ duration: 0.2 }}
-                className="rounded-[16px] bg-[#FFFFFF] border-[1.2px] border-[#141418] px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-[18px]"
-              >
-                <span className="inline-flex items-center justify-center self-start sm:self-center rounded-[10px] bg-[#C7EC56] border-[1.2px] border-[#141418] px-3 py-2 font-mono font-medium text-[11.5px] leading-[15px] text-[#141418] shrink-0">
-                  {item.step}
-                </span>
-
-                <div className="flex flex-col gap-1">
-                  <h3 className="font-display font-bold text-[15.5px] md:text-[16px] leading-[20px] text-[#141418]">
-                    {item.title}
-                  </h3>
-                  <p className="font-sans font-normal text-[13px] leading-[18px] text-[#52525B]">
-                    {item.description}
-                  </p>
-                </div>
-              </m.li>
-            ))}
+    <>
+      <section
+        id="cara-kerja"
+        aria-labelledby="kerja-title"
+        className="mx-auto flex max-w-[1240px] scroll-mt-28 flex-wrap items-center gap-12 px-5 py-20 md:px-6 md:py-[110px]"
+      >
+        <div className="flex min-w-0 flex-[1_1_460px] flex-col gap-7">
+          <span className="self-start rounded-full border border-[#E2DFD5] bg-white px-3.5 py-1.5 font-sans text-[13px] text-[#3F3F46]">Cara kerja</span>
+          <h2 id="kerja-title" className="m-0 font-display text-[clamp(32px,4.4vw,52px)] font-bold leading-[1.05] tracking-[-0.035em]">
+            Tiga langkah, tanpa jargon.
+          </h2>
+          <ol className="m-0 flex list-none flex-col gap-2.5 p-0">
+            {CARA_KERJA_STEPS.map((step, i) => {
+              const first = i === 0;
+              return (
+                <li
+                  key={step.title}
+                  className={`flex items-start gap-4 rounded-[20px] p-5 ${
+                    first ? "bg-[#141418] text-white" : "border border-[#E2DFD5] bg-white"
+                  }`}
+                >
+                  <span
+                    className={`flex h-9 w-9 flex-none items-center justify-center rounded-[10px] font-display font-bold ${
+                      first ? "bg-[#C7EC56] text-[#141418]" : "bg-[#F4F4F2]"
+                    }`}
+                  >
+                    {i + 1}
+                  </span>
+                  <div>
+                    <h3 className="m-0 mb-1 font-display text-[19px] font-bold">{step.title}</h3>
+                    <p className={`m-0 font-sans text-[14.5px] leading-[1.55] ${first ? "text-[#D4D4DC]" : "text-[#52525B]"}`}>
+                      {step.description}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
           </ol>
-        </m.div>
-      </div>
-    </section>
+        </div>
+
+        <div className="relative h-[440px] min-w-0 flex-[1_1_460px] md:h-[520px]">
+          <Image
+            src="/photos/kolaborasi.jpg"
+            alt="Dua rekan kerja membahas pekerjaan di depan laptop"
+            fill
+            sizes="(min-width: 1024px) 590px, 100vw"
+            className="rounded-[28px] object-cover"
+          />
+          <figure className="absolute bottom-5 left-5 right-5 m-0 flex max-w-[380px] flex-col gap-2.5 rounded-[22px] bg-white p-5 shadow-[0_18px_40px_rgba(20,20,24,0.14)]">
+            <blockquote className="m-0 font-display text-[18px] font-medium leading-[1.35]">
+              “Software yang baik terasa sederhana bagi orang yang memakainya.”
+            </blockquote>
+            <figcaption className="font-sans text-[13px] text-[#52525B]">
+              <strong className="text-[#141418]">Moch. Ridho Kurniawan</strong>, Founder, Bogor
+            </figcaption>
+          </figure>
+          <span className="absolute right-5 top-5 rounded-full bg-[#C7EC56] px-3.5 py-2 font-sans text-[13px] font-bold">Progres tiap minggu</span>
+        </div>
+      </section>
+
+      <section aria-labelledby="jaminan-title" className="mx-auto max-w-[1240px] px-5 pb-20 md:px-6 md:pb-[100px]">
+        <h2 id="jaminan-title" className="sr-only">
+          Jaminan
+        </h2>
+        <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-4 p-0">
+          {PROMISES.map((p) => (
+            <li key={p.title} className="flex items-start gap-4 rounded-[22px] border border-[#E2DFD5] bg-white p-6">
+              <span className={`flex h-11 w-11 flex-none items-center justify-center rounded-[14px] ${p.iconBg}`}>
+                <svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true">
+                  <path d="M4 9.5l3.2 3L14 5.5" stroke={p.iconColor} strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+              <div>
+                <h3 className="m-0 mb-1 font-display text-[18px] font-bold">{p.title}</h3>
+                <p className="m-0 font-sans text-[14.5px] leading-[1.55] text-[#52525B]">{p.description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
   );
 }

@@ -1,80 +1,112 @@
 @import "tailwindcss";
 
 :root {
-  /* Opsi A: Vibrant Solutif Tokens */
-  --bg-canvas: #F6F4EC;
-  --bg-subsurface: #FAF9F5;
+  --bg-canvas: #FAF9F5;
+  --bg-cream: #F6F4EC;
   --bg-surface: #FFFFFF;
   --color-obsidian: #141418;
-  --color-obsidian-card: #1A1A20;
-  --color-obsidian-deep: #121216;
   --color-cobalt: #2E35F3;
   --color-cobalt-deep: #1B21B8;
   --color-lime: #C7EC56;
-  --surface-lavender: #EEF0FF;
-  --surface-butter: #FEF3C7;
   --text-secondary: #52525B;
   --text-muted: #64646D;
   --border-neutral: #E2DFD5;
-  --border-input: #D8D5CA;
-  --color-danger: #B91C1C;
 }
 
 @theme inline {
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-logo: var(--font-rammetto), ui-rounded, system-ui, sans-serif;
 
   --color-warm-cream: #F6F4EC;
   --color-warm-subsurface: #FAF9F5;
   --color-pure-surface: #FFFFFF;
   --color-obsidian: #141418;
-  --color-obsidian-card: #1A1A20;
-  --color-obsidian-deep: #121216;
   --color-cobalt: #2E35F3;
   --color-cobalt-deep: #1B21B8;
   --color-acid-lime: #C7EC56;
-  --color-soft-lavender: #EEF0FF;
-  --color-warm-butter: #FEF3C7;
+  --color-gitu-gold: #FFD66B;
+  --color-gitu-orange: #FF8A3D;
   --color-muted-slate: #64646D;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #F6F4EC;
+  background-color: #FAF9F5;
   color: #141418;
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: #F6F4EC;
+  background-color: #FAF9F5;
   color: #141418;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Architectural Grid Patterns matching Figma Ornament - Architectural Grid */
-.bg-architectural-grid-light {
-  background-image:
-    linear-gradient(to right, rgba(20, 20, 24, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 20, 24, 0.045) 1px, transparent 1px);
-  background-size: 96px 96px;
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #2E35F3;
+  outline-offset: 3px;
 }
 
-.bg-architectural-grid-dark {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 80px 80px;
+/* Gerak melayang kartu hero dan teks berjalan */
+@keyframes bob {
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
-/* Native <details> Accordion Modern Web Guidance Styling */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-bob {
+  animation: bob 5s ease-in-out infinite;
+}
+
+.animate-bob-slow {
+  animation: bob 6s ease-in-out -2s infinite;
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bob,
+  .animate-bob-slow,
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* Akordeon FAQ berbasis <details> */
 details.faq-details > summary {
   list-style: none;
+  cursor: pointer;
 }
 
 details.faq-details > summary::-webkit-details-marker {
   display: none;
+}
+
+details.faq-details[open] {
+  background-color: #FFFFFF;
+}
+
+details.faq-details .faq-plus {
+  transition: transform 0.2s;
+}
+
+details.faq-details[open] .faq-plus {
+  transform: rotate(45deg);
+  background-color: #141418;
+  color: #FFFFFF;
 }
 
 details.faq-details::details-content {
@@ -92,17 +124,4 @@ details.faq-details:not([open])::details-content {
     transition: block-size 0.25s ease-in-out, content-visibility 0.25s ease-in-out;
     transition-behavior: allow-discrete;
   }
-}
-
-/* Canonical visually-hidden utility for custom radio chips */
-.visually-hidden {
-  position: absolute;
-  clip-path: inset(50%);
-  overflow: hidden;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  border: 0;
-  white-space: nowrap;
 }
