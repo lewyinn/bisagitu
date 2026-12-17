@@ -23,4 +23,4 @@ Buat file `.env.local` di dalam folder `frontend/` untuk mengatur nomor WhatsApp
 NEXT_PUBLIC_WHATSAPP_NUMBER=
 ```
 
-Isi dengan nomor WhatsApp produksi berformat internasional tanpa `+` (contoh pola: `62xxxxxxxxxx`). Jika dibiarkan kosong, tombol kontak otomatis beralih ke `mailto:hello@bisagitu.id`.
+Isi dengan nomor WhatsApp produksi berformat internasional tanpa `+` (contoh pola: `62xxxxxxxxxx`). Jika dibiarkan kosong, tombol kontak otomatis beralih ke `mailto:hello@bisagitu.com`.

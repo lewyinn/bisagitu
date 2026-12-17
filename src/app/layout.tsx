@@ -37,12 +37,10 @@ export const metadata: Metadata = {
   keywords: [
     "BisaGitu",
     "BisaGitu Studio",
-    "Software House Bogor",
     "Jasa Pembuatan Website",
     "Jasa Pembuatan Aplikasi",
     "Aplikasi Android dan iOS",
     "Aplikasi Web",
-    "Bogor",
   ],
   authors: [{ name: "Moch. Ridho Kurniawan - BisaGitu Studio" }],
   openGraph: {

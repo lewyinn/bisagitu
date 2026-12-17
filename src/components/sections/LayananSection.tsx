@@ -35,7 +35,7 @@ function PhonePreview() {
           Absen masuk
           <div className="font-display text-[20px] font-bold text-[#C7EC56]">08.02</div>
         </div>
-        <div className="rounded-[12px] bg-[#1A1A20] p-2.5 font-sans text-[11px] text-[#D4D4DC]">Lokasi: Gudang Bogor</div>
+        <div className="rounded-[12px] bg-[#1A1A20] p-2.5 font-sans text-[11px] text-[#D4D4DC]">Lokasi: Gudang Utama</div>
         <div className="mt-auto rounded-full bg-[#C7EC56] p-2.5 text-center font-sans text-[11px] font-bold">Kirim laporan</div>
       </div>
     </div>

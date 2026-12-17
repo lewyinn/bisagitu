@@ -10,8 +10,8 @@ Dokumen ini adalah sumber aturan satu-satunya untuk brand, desain, konten, dan k
 - **Istilah segmen**: "Usaha & UMKM", "Perusahaan & instansi", dan "Startup & ide baru".
 - **Maskot**: Gitu, axolotl emas (`public/gitu/gitu-*.svg`: wave, standing, think, wow, laptop).
 - **Tone of voice**: Solutif, ramah, jujur, transparan, langsung ke inti masalah, dan bebas istilah teknis rumit.
-- **Founder**: Moch. Ridho Kurniawan (Bogor, Indonesia)
-- **Kontak resmi**: `hello@bisagitu.id`
+- **Founder**: Moch. Ridho Kurniawan
+- **Kontak resmi**: `hello@bisagitu.com`
 
 ## 2. Palet Warna Wajib (Vibrant Solutif)
 
@@ -72,7 +72,7 @@ src/
 
 - Jangan mengarang angka, klaim, atau testimoni. Semua klaim harus bisa dipertanggungjawabkan.
 - Dilarang menampilkan placeholder wireframe literal (seperti `SLOT FOTO` atau `Area Kosong`) di halaman live; gunakan preview UI buatan sendiri atau ilustrasi Gitu bila foto asli belum tersedia.
-- Rahasia dan nomor kontak produksi masuk `.env.local`, bukan hardcode di repo. Dilarang memakai nomor dummy (seperti `6281234567890`) sebagai fallback; saat `NEXT_PUBLIC_WHATSAPP_NUMBER` kosong, arahkan fallback ke `mailto:hello@bisagitu.id`.
+- Rahasia dan nomor kontak produksi masuk `.env.local`, bukan hardcode di repo. Dilarang memakai nomor dummy (seperti `6281234567890`) sebagai fallback; saat `NEXT_PUBLIC_WHATSAPP_NUMBER` kosong, arahkan fallback ke `mailto:hello@bisagitu.com`.
 - Jangan menambah dependency baru tanpa alasan yang jelas dan tanpa menjalankan validasi.
 
 ## 7. Konvensi Kode

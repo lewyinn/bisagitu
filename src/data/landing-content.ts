@@ -21,7 +21,7 @@ export interface FaqItem {
   answer: string;
 }
 
-export const OFFICIAL_EMAIL = "hello@bisagitu.id";
+export const OFFICIAL_EMAIL = "hello@bisagitu.com";
 
 const RAW_WHATSAPP_NUMBER = (
   process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? ""

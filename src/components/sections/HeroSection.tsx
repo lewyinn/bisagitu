@@ -111,7 +111,7 @@ export function HeroSection() {
             aria-hidden="true"
             className="absolute left-[30%] top-[250px] hidden -rotate-6 rounded-full bg-[#F9A8D4] px-3 py-1.5 font-sans text-[12px] font-bold lg:block"
           >
-            tanpa jargon
+            tanpa istilah ribet
           </span>
         </div>
       </section>

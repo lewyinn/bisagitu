@@ -24,8 +24,7 @@ export function Footer() {
           </nav>
         </div>
         <div className="flex flex-wrap justify-between gap-3 border-t border-[#2B2B34] pt-5 font-sans text-[13px] text-[#A1A1AA]">
-          <span>© {new Date().getFullYear()} BisaGitu Studio. Dari Bogor untuk seluruh Indonesia.</span>
-          <span>Foto ilustrasi: Unsplash</span>
+          <span>© {new Date().getFullYear()} BisaGitu Studio.</span>
         </div>
       </div>
     </footer>

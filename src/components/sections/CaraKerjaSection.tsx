@@ -13,7 +13,7 @@ export function CaraKerjaSection() {
         <div className="flex min-w-0 flex-[1_1_460px] flex-col gap-7">
           <span className="self-start rounded-full border border-[#E2DFD5] bg-white px-3.5 py-1.5 font-sans text-[13px] text-[#3F3F46]">Cara kerja</span>
           <h2 id="kerja-title" className="m-0 font-display text-[clamp(32px,4.4vw,52px)] font-bold leading-[1.05] tracking-[-0.035em]">
-            Tiga langkah, tanpa jargon.
+            Tiga langkah, tanpa istilah ribet.
           </h2>
           <ol className="m-0 flex list-none flex-col gap-2.5 p-0">
             {CARA_KERJA_STEPS.map((step, i) => {
@@ -57,7 +57,7 @@ export function CaraKerjaSection() {
               “Software yang baik terasa sederhana bagi orang yang memakainya.”
             </blockquote>
             <figcaption className="font-sans text-[13px] text-[#52525B]">
-              <strong className="text-[#141418]">Moch. Ridho Kurniawan</strong>, Founder, Bogor
+              <strong className="text-[#141418]">Moch. Ridho Kurniawan</strong>, Founder
             </figcaption>
           </figure>
           <span className="absolute right-5 top-5 rounded-full bg-[#C7EC56] px-3.5 py-2 font-sans text-[13px] font-bold">Progres tiap minggu</span>
