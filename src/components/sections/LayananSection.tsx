@@ -1,58 +1,64 @@
 import React from "react";
 import Image from "next/image";
+import bimbelDashboard from "@/assets/portfolio/bimbel-dashboard.png";
+import bimbelWebsite from "@/assets/portfolio/bimbel-website.webp";
+import sereinMobile from "@/assets/portfolio/serein-mobile.webp";
 
+const cardBase = "flex flex-col gap-[22px] rounded-[28px] p-6 md:p-7";
+const tagBase = "self-start rounded-[8px] border px-2.5 py-1 font-sans text-[12px]";
 const cardTitle = "m-0 font-display text-[22px] font-bold md:text-[24px]";
 const cardDesc = "m-0 font-sans text-[15px] leading-[1.55]";
+const previewBox = "mt-auto h-[280px] overflow-hidden rounded-[20px]";
 
-function StockPreview() {
-  const rows: [string, string, string][] = [
-    ["Kopi Arabika 250g", "Aman", "bg-[#C7EC56]"],
-    ["Gula Aren 1kg", "Hampir habis", "bg-[#FEF3C7]"],
-    ["Cup 16oz", "Aman", "bg-[#C7EC56]"],
-  ];
+function BrowserDots() {
   return (
-    <div aria-hidden="true" className="flex flex-col gap-3 rounded-[20px] bg-white p-5">
-      <div className="flex justify-between font-sans text-[13px] font-semibold">
-        <span>Stok Gudang</span>
-        <span className="text-[#2E35F3]">Hari ini</span>
-      </div>
-      {rows.map(([name, status, bg]) => (
-        <div key={name} className="flex items-center justify-between rounded-[12px] bg-[#FAF9F5] px-3 py-2.5 font-sans text-[13px]">
-          <span>{name}</span>
-          <span className={`rounded-full px-2 py-[3px] text-[11px] font-bold ${bg}`}>{status}</span>
-        </div>
+    <div aria-hidden="true" className="flex flex-none gap-1.5 border-b border-[#ECECEA] px-3.5 py-2.5">
+      {[0, 1, 2].map((i) => (
+        <span key={i} className="h-[9px] w-[9px] rounded-full bg-[#E2DFD5]" />
       ))}
     </div>
   );
 }
 
-function PhonePreview() {
+function CardHeader({ tag, title, description, dark = false }: { tag: string; title: string; description: string; dark?: boolean }) {
   return (
-    <div aria-hidden="true" className="flex justify-center pt-1.5">
-      <div className="flex h-[220px] w-[170px] flex-col gap-2 rounded-[28px] bg-[#141418] px-3 py-3.5">
-        <div className="mx-auto mb-1.5 h-1.5 w-[50px] rounded-full bg-[#3B3B46]" />
-        <div className="rounded-[12px] bg-[#1A1A20] p-2.5 font-sans text-[11px] text-white">
-          Absen masuk
-          <div className="font-display text-[20px] font-bold text-[#C7EC56]">08.02</div>
-        </div>
-        <div className="rounded-[12px] bg-[#1A1A20] p-2.5 font-sans text-[11px] text-[#D4D4DC]">Lokasi: Gudang Utama</div>
-        <div className="mt-auto rounded-full bg-[#C7EC56] p-2.5 text-center font-sans text-[11px] font-bold">Kirim laporan</div>
-      </div>
+    <div className="flex flex-col gap-2.5">
+      <span className={`${tagBase} ${dark ? "border-white" : "border-[#141418]"}`}>{tag}</span>
+      <h3 className={cardTitle}>{title}</h3>
+      <p className={`${cardDesc} ${dark ? "text-[#DDE0FF]" : "text-[#52525B]"}`}>{description}</p>
     </div>
   );
 }
 
 function ChatPreview() {
   return (
-    <div aria-hidden="true" className="flex flex-col gap-2.5 rounded-[20px] bg-white p-5">
-      <div className="max-w-[260px] self-start rounded-[14px_14px_14px_4px] bg-[#F4F4F2] px-3 py-2.5 font-sans text-[13px]">
-        Pesanan saya sudah dikirim?
+    <div aria-hidden="true" className={`${previewBox} flex flex-col bg-[#EFEAE2]`}>
+      <div className="flex flex-none items-center gap-2.5 bg-[#008069] px-3.5 py-2.5 text-white">
+        <span className="flex h-[34px] w-[34px] flex-none items-center justify-center rounded-full bg-[#C7EC56] font-display text-[13px] font-bold text-[#141418]">
+          AI
+        </span>
+        <div className="flex flex-col gap-px">
+          <span className="font-sans text-[14px] font-semibold">Kedai Kopi Nusa</span>
+          <span className="font-sans text-[11px] text-[#D9F2EC]">Asisten AI · online</span>
+        </div>
       </div>
-      <div className="max-w-[280px] self-end rounded-[14px_14px_4px_14px] bg-[#DCF8C6] px-3 py-2.5 font-sans text-[13px]">
-        Sudah, Kak. Nomor resi dikirim otomatis ke chat ini.
-      </div>
-      <div className="self-end font-sans text-[11px] text-[#64646D]">
-        Balasan otomatis
+      <div className="flex flex-1 flex-col gap-2 p-3.5 font-sans">
+        <div className="max-w-[78%] self-end rounded-[10px_10px_2px_10px] bg-[#D9FDD3] px-2.5 pb-1.5 pt-2 text-[13px] leading-[1.4] shadow-[0_1px_1px_rgba(20,20,24,0.08)]">
+          Kak, kopi susu gula aren masih ada? Mau pesan 2.
+          <div className="text-right text-[10px] text-[#64646D]">10.12</div>
+        </div>
+        <div className="max-w-[82%] self-start rounded-[10px_10px_10px_2px] bg-white px-2.5 pb-1.5 pt-2 text-[13px] leading-[1.4] shadow-[0_1px_1px_rgba(20,20,24,0.08)]">
+          Masih ada, Kak! 2 Kopi Susu Gula Aren totalnya Rp36.000. Mau diantar atau ambil di kedai?
+          <div className="text-right text-[10px] text-[#64646D]">10.12</div>
+        </div>
+        <div className="flex gap-1.5">
+          {["Diantar", "Ambil di kedai"].map((label) => (
+            <span key={label} className="rounded-full bg-white px-3 py-1.5 text-[12px] font-semibold text-[#00704F]">
+              {label}
+            </span>
+          ))}
+        </div>
+        <span className="mt-auto self-center rounded-[6px] bg-[#FFF3C4] px-2.5 py-[3px] text-[11px] text-[#3F3F46]">Dibalas otomatis oleh AI</span>
       </div>
     </div>
   );
@@ -76,54 +82,75 @@ export function LayananSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-          <article className="flex flex-col gap-[22px] rounded-[28px] bg-[#F4F4F2] p-6 md:p-7">
-            <div className="flex flex-col gap-2">
-              <h3 className={cardTitle}>Aplikasi web &amp; sistem internal</h3>
-              <p className={`${cardDesc} text-[#52525B]`}>
-                Dashboard, kasir, stok, booking, CRM, atau alur kerja khusus yang tidak ada di aplikasi jadi.
-              </p>
+        <div className="grid grid-cols-1 gap-5 min-[900px]:grid-cols-2">
+          <article className={`${cardBase} bg-[#F4F4F2]`}>
+            <CardHeader
+              tag="Aplikasi web"
+              title="Sistem informasi & dashboard bisnis"
+              description="Jasa pembuatan aplikasi web untuk dashboard, kasir, stok, booking, CRM, hingga sistem ujian online. Dirancang untuk alur kerja yang tidak bisa ditangani aplikasi jadi."
+            />
+            <div className={`${previewBox} flex flex-col border border-[#E2DFD5] bg-white`}>
+              <BrowserDots />
+              <div className="relative min-h-0 flex-1">
+                <Image
+                  src={bimbelDashboard}
+                  alt="Dashboard admin bimbel buatan BisaGitu dengan statistik siswa, grafik partisipasi ujian, dan rata-rata nilai per mapel"
+                  fill
+                  sizes="(min-width: 900px) 560px, 100vw"
+                  className="object-cover object-left-top"
+                />
+              </div>
             </div>
-            <StockPreview />
           </article>
 
-          <article className="flex flex-col gap-[22px] rounded-[28px] bg-[#2E35F3] p-6 text-white md:p-7">
-            <div className="flex flex-col gap-2">
-              <h3 className={cardTitle}>Website</h3>
-              <p className={`${cardDesc} text-[#DDE0FF]`}>
-                Company profile, toko online, landing page, portal, sampai website dengan sistem login.
-              </p>
-            </div>
-            <div className="relative h-[230px] overflow-hidden rounded-[20px]">
-              <Image
-                src="/photos/tim.jpg"
-                alt="Tim kecil tersenyum melihat layar laptop"
-                fill
-                sizes="(min-width: 1024px) 560px, 100vw"
-                className="object-cover"
-                style={{ objectPosition: "50% 51%" }}
-              />
+          <article className={`${cardBase} bg-[#2E35F3] text-white`}>
+            <CardHeader
+              dark
+              tag="Website"
+              title="Website profesional yang mudah ditemukan"
+              description="Jasa pembuatan website company profile, toko online, landing page, dan portal dengan sistem login. Responsif di HP maupun laptop dan SEO-friendly sejak awal."
+            />
+            <div className={`${previewBox} relative flex flex-col bg-white`}>
+              <BrowserDots />
+              <div className="relative min-h-0 flex-1">
+                <Image
+                  src={bimbelWebsite}
+                  alt="Website bimbingan belajar buatan BisaGitu dengan hero foto siswa dan tombol daftar"
+                  fill
+                  sizes="(min-width: 900px) 560px, 100vw"
+                  className="object-cover object-left-top"
+                />
+              </div>
               <span className="absolute bottom-3.5 left-3.5 rounded-full bg-white px-3 py-2 font-sans text-[12px] font-bold text-[#141418]">
                 Rapi di HP maupun laptop
               </span>
             </div>
           </article>
 
-          <article className="flex flex-col gap-[22px] rounded-[28px] bg-[#F4F4F2] p-6 md:p-7">
-            <div className="flex flex-col gap-2">
-              <h3 className={cardTitle}>Aplikasi mobile</h3>
-              <p className={`${cardDesc} text-[#52525B]`}>Android dan iOS, untuk pelanggan, tim lapangan, atau produk Anda sendiri.</p>
+          <article className={`${cardBase} bg-[#F4F4F2]`}>
+            <CardHeader
+              tag="Aplikasi mobile"
+              title="Aplikasi Android & iOS"
+              description="Jasa pembuatan aplikasi Android dan iOS untuk pelanggan, tim lapangan, atau produk digital Anda sendiri, dari desain tampilan sampai rilis di Play Store dan App Store."
+            />
+            <div className={`${previewBox} flex justify-center bg-white pt-6`}>
+              <div className="h-[380px] w-[196px] flex-none rounded-t-[34px] bg-[#141418] px-2 pt-2">
+                <Image
+                  src={sereinMobile}
+                  alt="Aplikasi mobile pencatat keuangan buatan BisaGitu dengan kartu saldo, pemasukan, pengeluaran, dan transaksi terbaru"
+                  sizes="180px"
+                  className="block h-auto w-full rounded-t-[26px]"
+                />
+              </div>
             </div>
-            <PhonePreview />
           </article>
 
-          <article className="flex flex-col gap-[22px] rounded-[28px] bg-[#F4F4F2] p-6 md:p-7">
-            <div className="flex flex-col gap-2">
-              <h3 className={cardTitle}>Integrasi &amp; otomasi</h3>
-              <p className={`${cardDesc} text-[#52525B]`}>
-                Sambungkan WhatsApp, payment gateway, API pihak lain, atau AI ke sistem yang sudah ada.
-              </p>
-            </div>
+          <article className={`${cardBase} bg-[#F4F4F2]`}>
+            <CardHeader
+              tag="Integrasi & otomasi"
+              title="Chatbot WhatsApp & integrasi AI"
+              description="Hubungkan WhatsApp, payment gateway, API pihak ketiga, dan AI ke sistem Anda. Pertanyaan pelanggan dijawab otomatis 24 jam, pesanan tercatat tanpa input manual."
+            />
             <ChatPreview />
           </article>
         </div>

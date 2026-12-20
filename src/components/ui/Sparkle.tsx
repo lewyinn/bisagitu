@@ -1,6 +1,5 @@
 import React from "react";
 
-/** Bintang empat sudut dekoratif. */
 export function Sparkle({ size = 24, color = "#141418", className = "" }: { size?: number; color?: string; className?: string }) {
   return (
     <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" className={className}>

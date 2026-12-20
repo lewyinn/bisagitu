@@ -1,11 +1,5 @@
 import React from "react";
 
-/**
- * Wordmark "bisaGitu!": huruf Rammetto One yang dimiringkan per huruf,
- * tiga titik di atas huruf a, dan senyum di bawah huruf G.
- */
-
-// [rotasi (deg), geser vertikal (em), margin kiri (em)] untuk tiap huruf "bisaGitu!"
 const LETTERS: [string, number, number, number][] = [
   ["b", -5, 0.02, 0],
   ["i", 4, -0.04, -0.005],
@@ -25,11 +19,8 @@ const DOTS: [number, number, number][] = [
 ];
 
 interface BisaGituLogoProps {
-  /** Tinggi huruf dalam piksel. */
   size?: number;
-  /** Warna huruf. */
   color?: string;
-  /** Warna tiga titik dan senyum. */
   accent?: string;
   className?: string;
 }

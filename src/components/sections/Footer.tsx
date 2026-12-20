@@ -1,6 +1,7 @@
 import React from "react";
+import Link from "next/link";
 import { BisaGituLogo } from "@/components/brand/BisaGituLogo";
-import { NAV_ITEMS, OFFICIAL_EMAIL } from "@/data/landing-content";
+import { NAV_ITEMS, OFFICIAL_EMAIL } from "@/lib/site";
 
 const linkClass = "inline-flex min-h-[44px] items-center no-underline";
 
@@ -9,14 +10,14 @@ export function Footer() {
     <footer className="bg-[#141418] text-[#D4D4DC]">
       <div className="mx-auto flex max-w-[1240px] flex-col gap-9 px-5 pb-7 pt-12 md:px-6">
         <div className="flex flex-wrap items-center justify-between gap-6">
-          <a href="#beranda" aria-label="BisaGitu Studio, ke beranda" className={linkClass}>
+          <Link href="/" aria-label="BisaGitu Studio, ke beranda" className={linkClass}>
             <BisaGituLogo size={30} color="#F6F4EC" accent="#C7EC56" />
-          </a>
+          </Link>
           <nav aria-label="Navigasi footer" className="flex flex-wrap items-center gap-x-7 gap-y-1 font-sans text-[15px]">
             {NAV_ITEMS.map((item) => (
-              <a key={item.href} href={item.href} className={`${linkClass} text-[#D4D4DC] hover:text-white`}>
+              <Link key={item.href} href={item.href} className={`${linkClass} text-[#D4D4DC] hover:text-white`}>
                 {item.label}
-              </a>
+              </Link>
             ))}
             <a href={`mailto:${OFFICIAL_EMAIL}`} className={`${linkClass} text-[#C7EC56] hover:text-white`}>
               {OFFICIAL_EMAIL}

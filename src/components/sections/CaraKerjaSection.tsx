@@ -1,6 +1,45 @@
 import React from "react";
 import Image from "next/image";
-import { CARA_KERJA_STEPS, PROMISES } from "@/data/landing-content";
+import fotoKolaborasi from "@/assets/photos/kolaborasi.jpg";
+
+const CARA_KERJA_STEPS = [
+  {
+    title: "Konsultasi gratis kebutuhan Anda",
+    description:
+      "Ceritakan ide atau kebutuhan website dan aplikasi Anda lewat WhatsApp atau telepon. Gratis dan tanpa istilah teknis.",
+  },
+  {
+    title: "Rancangan fitur & rincian biaya",
+    description:
+      "Anda menerima rancangan fitur, alur aplikasi, estimasi waktu pengerjaan, dan rincian biaya pembuatan sebelum proyek dimulai.",
+  },
+  {
+    title: "Pengembangan, uji coba & rilis",
+    description:
+      "Pantau progres pengembangan tiap minggu dan coba versi demonya. Setelah lolos uji, kami bantu rilis ke server, Play Store, atau App Store dan ajari tim Anda cara memakainya.",
+  },
+];
+
+const PROMISES = [
+  {
+    title: "Hak milik penuh",
+    description: "Sistem dan seluruh datanya jadi milik Anda.",
+    iconBg: "bg-[#C7EC56]",
+    iconColor: "#141418",
+  },
+  {
+    title: "Tanpa biaya tersembunyi",
+    description: "Rincian biaya disepakati di awal.",
+    iconBg: "bg-[#2E35F3]",
+    iconColor: "#FFFFFF",
+  },
+  {
+    title: "Garansi jelas",
+    description: "3 bulan untuk jasa pembuatan, atau penuh selama langganan tahunan aktif.",
+    iconBg: "bg-[#141418]",
+    iconColor: "#C7EC56",
+  },
+];
 
 export function CaraKerjaSection() {
   return (
@@ -13,7 +52,7 @@ export function CaraKerjaSection() {
         <div className="flex min-w-0 flex-[1_1_460px] flex-col gap-7">
           <span className="self-start rounded-full border border-[#E2DFD5] bg-white px-3.5 py-1.5 font-sans text-[13px] text-[#3F3F46]">Cara kerja</span>
           <h2 id="kerja-title" className="m-0 font-display text-[clamp(32px,4.4vw,52px)] font-bold leading-[1.05] tracking-[-0.035em]">
-            Tiga langkah, tanpa istilah ribet.
+            Proses pembuatan website &amp; aplikasi dalam 3 langkah.
           </h2>
           <ol className="m-0 flex list-none flex-col gap-2.5 p-0">
             {CARA_KERJA_STEPS.map((step, i) => {
@@ -46,7 +85,7 @@ export function CaraKerjaSection() {
 
         <div className="relative h-[440px] min-w-0 flex-[1_1_460px] md:h-[520px]">
           <Image
-            src="/photos/kolaborasi.jpg"
+            src={fotoKolaborasi}
             alt="Dua rekan kerja membahas pekerjaan di depan laptop"
             fill
             sizes="(min-width: 1024px) 590px, 100vw"

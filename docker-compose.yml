@@ -1,0 +1,17 @@
+name: bisagitu
+
+services:
+  frontend:
+    build:
+      context: .
+    image: bisagitu-frontend:latest
+    container_name: bisagitu-frontend
+    init: true
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT}:3000"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

@@ -52,7 +52,6 @@ summary:focus-visible {
   outline-offset: 3px;
 }
 
-/* Gerak melayang kartu hero dan teks berjalan */
 @keyframes bob {
   50% {
     transform: translateY(-10px);
@@ -85,7 +84,6 @@ summary:focus-visible {
   }
 }
 
-/* Akordeon FAQ berbasis <details> */
 details.faq-details > summary {
   list-style: none;
   cursor: pointer;
