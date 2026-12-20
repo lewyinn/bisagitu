@@ -4,8 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { PROJECTS, getProject, type Project } from "@/lib/portfolio";
-import { WHATSAPP_URL } from "@/lib/site";
+import { SITE_NAME, SITE_URL, WHATSAPP_URL } from "@/lib/site";
 
 type Params = Promise<{ slug: string }>;
 
@@ -28,10 +29,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const project = getProject((await params).slug);
   if (!project) return {};
+  const url = `/portofolio/${project.slug}`;
+  const images = [{ url: project.cover.src, width: project.cover.width, height: project.cover.height, alt: project.coverAlt }];
   return {
     title: project.metaTitle,
     description: project.intro,
-    openGraph: { title: project.metaTitle, description: project.intro, type: "article", locale: "id_ID" },
+    alternates: { canonical: url },
+    openGraph: { title: project.metaTitle, description: project.intro, url, type: "article", locale: "id_ID", siteName: SITE_NAME, images },
+    twitter: { card: "summary_large_image", title: project.metaTitle, description: project.intro, images },
   };
 }
 
@@ -88,6 +93,17 @@ export default async function PortofolioDetailPage({ params }: { params: Params 
 
   return (
     <SiteShell>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Beranda", item: SITE_URL },
+            { "@type": "ListItem", position: 2, name: "Portofolio", item: `${SITE_URL}/#portofolio` },
+            { "@type": "ListItem", position: 3, name: project.name, item: `${SITE_URL}/portofolio/${project.slug}` },
+          ],
+        }}
+      />
       <section aria-labelledby="case-title" className="mx-auto flex max-w-[1240px] flex-col gap-7 px-5 pt-10 md:px-6 md:pt-12">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 font-sans text-[14px] text-[#64646D]">
           <Link href="/" className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-[#3F3F46] hover:text-[#2E35F3]">

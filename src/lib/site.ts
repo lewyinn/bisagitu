@@ -1,3 +1,7 @@
+export const SITE_URL = "https://bisagitu.com";
+
+export const SITE_NAME = "BisaGitu Studio";
+
 export const OFFICIAL_EMAIL = "hello@bisagitu.com";
 
 export const WHATSAPP_NUMBER = "6285841980449";

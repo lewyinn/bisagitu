@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Plus_Jakarta_Sans, JetBrains_Mono, Rammetto_One } from "next/font/google";
 import "./globals.css";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -30,26 +31,43 @@ const rammettoOne = Rammetto_One({
   display: "swap",
 });
 
+const TITLE = "Jasa Pembuatan Website & Aplikasi | BisaGitu Studio";
+const DESCRIPTION =
+  "BisaGitu Studio adalah jasa pembuatan website & aplikasi sesuai kebutuhan, mulai dari company profile, toko online, aplikasi web, sampai aplikasi Android dan iOS. Konsultasi gratis.";
+
 export const metadata: Metadata = {
-  title: "BisaGitu Studio | Studio Software untuk Website & Aplikasi Custom",
-  description:
-    "BisaGitu Studio membangun software dari nol: website, aplikasi web, sampai aplikasi Android dan iOS. Untuk usaha, instansi, atau ide produk Anda sendiri.",
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  applicationName: SITE_NAME,
   keywords: [
+    "jasa pembuatan website",
+    "jasa pembuatan aplikasi",
+    "jasa pembuatan aplikasi android",
+    "jasa pembuatan aplikasi ios",
+    "jasa pembuatan website UMKM",
+    "jasa pembuatan toko online",
+    "jasa pembuatan sistem informasi",
     "BisaGitu",
     "BisaGitu Studio",
-    "Jasa Pembuatan Website",
-    "Jasa Pembuatan Aplikasi",
-    "Aplikasi Android dan iOS",
-    "Aplikasi Web",
   ],
-  authors: [{ name: "Moch. Ridho Kurniawan - BisaGitu Studio" }],
+  authors: [{ name: "Moch. Ridho Kurniawan", url: SITE_URL }],
+  creator: SITE_NAME,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "BisaGitu Studio | Website & Aplikasi, Sesuai Kebutuhan",
-    description:
-      "Studio software untuk website, aplikasi web, dan aplikasi mobile custom. Diskusi pertama gratis.",
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "/",
+    siteName: SITE_NAME,
     type: "website",
     locale: "id_ID",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({

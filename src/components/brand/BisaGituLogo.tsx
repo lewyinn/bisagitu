@@ -1,6 +1,6 @@
 import React from "react";
 
-const LETTERS: [string, number, number, number][] = [
+export const LETTERS: [string, number, number, number][] = [
   ["b", -5, 0.02, 0],
   ["i", 4, -0.04, -0.005],
   ["s", -3, 0.04, -0.01],
@@ -12,7 +12,7 @@ const LETTERS: [string, number, number, number][] = [
   ["!", 9, -0.06, 0.01],
 ];
 
-const DOTS: [number, number, number][] = [
+export const DOTS: [number, number, number][] = [
   [-0.2, -0.12, -18],
   [0, -0.2, 0],
   [0.2, -0.12, 18],
